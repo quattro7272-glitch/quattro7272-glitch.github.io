@@ -47,7 +47,7 @@
     .bar nav { display: flex; gap: 4px; }
     .bar nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; font-size: .9rem; color: var(--muted); text-decoration: none; }
     .bar nav a:hover { color: var(--ink); }
-    @media (max-width: 560px) { .bar nav a:not(.bar__cta) { display: none; } }
+    @media (max-width: 640px) { .bar nav a:not(.bar__cta) { display: none; } }
 
     .wrap { max-width: 1240px; margin-inline: auto; }
     section { padding: clamp(64px, 10vw, 128px) var(--gutter); border-top: 1px solid var(--line); }
@@ -75,6 +75,22 @@
     .steps li { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--line); }
     .steps li span { display: block; font-family: var(--font-num); font-size: 2.4rem; line-height: 1; color: var(--accent); margin-bottom: 14px; }
     .steps p { color: var(--muted); }
+
+
+    /* samples */
+    .ex__intro { margin-top: -16px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+    .ex li { background: #fff; border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .ex__who { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+    .ex__en { font-family: var(--font-num); font-weight: 500; font-size: 1.5rem; line-height: 1.3; }
+    .ex__row { border-top: 1px solid var(--line); padding-top: 12px; }
+    .ex__tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; margin-bottom: 6px; }
+    .ex__row--bad .ex__tag { background: var(--soft); color: var(--muted); }
+    .ex__row--good .ex__tag { background: var(--accent); color: #fff; }
+    .ex__jp { font-family: var(--font-title); font-size: 1.2rem; line-height: 1.6; }
+    .ex__row--bad .ex__jp { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(168, 67, 47, .55); }
+    .ex__gloss { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+    .ex__note { margin-top: 20px; font-size: .85rem; }
 
     /* pricing */
     .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -113,6 +129,7 @@
     <a class="bar__title" href="#top">Atsuya · EN → JP</a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
+      <a href="#samples">Samples</a>
       <a href="#pricing">Pricing</a>
       <a class="bar__cta" href="#contact">Contact</a>
     </nav>
@@ -174,10 +191,106 @@
       </div>
     </section>
 
+
+    <section id="samples" aria-labelledby="samples-title">
+      <div class="wrap">
+        <p class="label">02</p>
+        <h2 id="samples-title">Why every line is edited by hand</h2>
+        <p class="muted ex__intro">English idioms often turn into nonsense, or into the wrong meaning, when they are translated word for word. Here is what that looks like, and how I fix it.</p>
+        <ol class="ex">
+          <li>
+            <p class="ex__who">Coach, before the final match</p>
+            <p class="ex__en">“Break a leg out there, kid.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">そこで足を折ってこい、坊主。</p>
+              <p class="ex__gloss">A Japanese player reads: Go out there and break your leg, kid. (It sounds like a threat.)</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">思いっきりやってこい。お前ならいける。</p>
+              <p class="ex__gloss">Reads as: Give it everything. You&#x27;ve got this.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Innkeeper, at the door</p>
+            <p class="ex__en">“It&#x27;s raining cats and dogs out there.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">外では猫と犬が降っている。</p>
+              <p class="ex__gloss">A Japanese player reads: Cats and dogs are falling from the sky outside.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">外はバケツをひっくり返したような雨だよ。</p>
+              <p class="ex__gloss">Reads as: It&#x27;s pouring like someone tipped over a bucket. (A common Japanese image for heavy rain.)</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Knight, after the boss falls</p>
+            <p class="ex__en">“Piece of cake.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">ケーキのひと切れだ。</p>
+              <p class="ex__gloss">A Japanese player reads: It&#x27;s a slice of cake.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">朝飯前だな。</p>
+              <p class="ex__gloss">Reads as: That was easier than breakfast. (A Japanese way to say something was easy.)</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Deckhand, whispering</p>
+            <p class="ex__en">“Don&#x27;t spill the beans to the captain.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">船長に豆をこぼすなよ。</p>
+              <p class="ex__gloss">A Japanese player reads: Don&#x27;t drop beans on the captain.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">船長には内緒だぞ。</p>
+              <p class="ex__gloss">Reads as: Keep it a secret from the captain.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Healer, in the morning</p>
+            <p class="ex__en">“I&#x27;m feeling a bit under the weather today.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">今日は少し天気の下にいる気分だ。</p>
+              <p class="ex__gloss">A Japanese player reads: Today I feel like I&#x27;m under the sky a little.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">今日はちょっと体調がよくなくて。</p>
+              <p class="ex__gloss">Reads as: I&#x27;m not feeling very well today.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Rival, laughing</p>
+            <p class="ex__en">“You&#x27;re pulling my leg, right?”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">僕の足を引っ張ってるんだよね？</p>
+              <p class="ex__gloss">A Japanese player reads: You&#x27;re holding me back, right? (「足を引っ張る」 is a real Japanese phrase, but it means “to be a burden”, so the line now says the wrong thing.)</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Edited by hand</span>
+              <p class="ex__jp" lang="ja">からかってるんだろ？</p>
+              <p class="ex__gloss">Reads as: You&#x27;re teasing me, right?</p>
+            </div>
+          </li>
+        </ol>
+        <p class="ex__note muted">Made-up lines written for this page, not taken from any real game.</p>
+      </div>
+    </section>
+
     <section id="pricing" aria-labelledby="pricing-title">
       <div class="wrap price">
         <div>
-          <p class="label">02</p>
+          <p class="label">03</p>
           <h2 id="pricing-title">Simple pricing</h2>
           <div class="big">$0.05<small>per English word</small></div>
           <p>That is the rate for your first project. Later projects are $0.05 to $0.08 per word, depending on the kind of text, and agreed before work starts.</p>
@@ -193,7 +306,7 @@
 
     <section class="costs" aria-labelledby="costs-title">
       <div class="wrap">
-        <p class="label">03</p>
+        <p class="label">04</p>
         <h2 id="costs-title">What a project might cost at the first-project rate</h2>
         <ol>
           <li><b>$150</b><span>3,000 words · Short game or app</span><div class="meter" style="width:5%"></div></li>
@@ -207,7 +320,7 @@
 
     <section aria-labelledby="promises-title">
       <div class="wrap">
-        <p class="label">04</p>
+        <p class="label">05</p>
         <h2 id="promises-title">What you can expect</h2>
         <div class="promises">
           <div><h3>Open about the method</h3><p>I use AI for the first draft and say so up front. The value I add is the hand editing that makes the Japanese read naturally.</p></div>
@@ -219,7 +332,7 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="label">05</p>
+        <p class="label">06</p>
         <h2 id="contact-title">Get your free sample</h2>
         <p>Email me with your game's name and a page of text, or just ask a question.</p>
         <a class="mail" href="mailto:quattro7272+game@gmail.com">quattro7272+game@gmail.com</a>
