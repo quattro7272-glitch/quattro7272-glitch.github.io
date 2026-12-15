@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese localization for indie games — Atsuya</title>
+  <meta name="description" content="English to Japanese localization for indie games and software. AI draft on my own PC, polished with Claude, every line checked by a native Japanese speaker. Free one-page sample, $0.05 per word for your first project, delivery in about a week.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Japanese localization for indie games — Atsuya">
+  <meta property="og:description" content="English to Japanese localization for indie games and software. Free one-page sample, $0.05 per word for your first project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f4ee;
+      --ink: #23211e;
+      --muted: #6a655c;
+      --line: #d9d5ca;
+      --soft: #ece8dd;
+      --accent: #a8432f;
+      --bar-height: 52px;
+      --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+      --font-title: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --font-num: "Cormorant Garamond", "Times New Roman", serif;
+      --gutter: clamp(20px, 5vw, 64px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--bar-height); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.8;
+      -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
+    }
+    h1, h2, h3, p, ol, dl, dd, figure { margin: 0; }
+    ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--bar-height);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-inline: var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line);
+    }
+    .bar__title { font-family: var(--font-title); font-size: .95rem; letter-spacing: .12em; text-decoration: none; white-space: nowrap; }
+    .bar nav { display: flex; gap: 4px; }
+    .bar nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; font-size: .9rem; color: var(--muted); text-decoration: none; }
+    .bar nav a:hover { color: var(--ink); }
+    @media (max-width: 640px) { .bar nav a:not(.bar__cta) { display: none; } }
+
+    .wrap { max-width: 1240px; margin-inline: auto; }
+    section { padding: clamp(64px, 10vw, 128px) var(--gutter); border-top: 1px solid var(--line); }
+    .label { font-family: var(--font-num); font-size: 1.2rem; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+    h2 { font-family: var(--font-title); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.35; margin-bottom: clamp(28px, 4vw, 44px); }
+    h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    p { max-width: 62ch; }
+    .muted { color: var(--muted); }
+
+    /* hero */
+    .hero { border-top: 0; padding-top: calc(var(--bar-height) + clamp(56px, 10vw, 128px)); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .hero h1 { font-family: var(--font-title); font-weight: 500; font-size: clamp(2.1rem, 5.2vw, 3.8rem); line-height: 1.3; margin-bottom: 24px; }
+    .hero p { font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--ink); text-decoration: none; font-weight: 500; }
+    .btn--fill { background: var(--ink); color: var(--paper); }
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: .8rem; color: var(--muted); margin-top: 10px; }
+    @media (max-width: 800px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+    .steps li { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--line); }
+    .steps li span { display: block; font-family: var(--font-num); font-size: 2.4rem; line-height: 1; color: var(--accent); margin-bottom: 14px; }
+    .steps p { color: var(--muted); }
+
+
+    /* samples */
+    .ex__intro { margin-top: -16px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+    .ex li { background: #fff; border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .ex__who { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+    .ex__en { font-family: var(--font-num); font-weight: 500; font-size: 1.5rem; line-height: 1.3; }
+    .ex__row { border-top: 1px solid var(--line); padding-top: 12px; }
+    .ex__tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; margin-bottom: 6px; }
+    .ex__row--bad .ex__tag { background: var(--soft); color: var(--muted); }
+    .ex__row--good .ex__tag { background: var(--accent); color: #fff; }
+    .ex__jp { font-family: var(--font-title); font-size: 1.2rem; line-height: 1.6; }
+    .ex__row--bad .ex__jp { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(168, 67, 47, .55); }
+    .ex__gloss { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+    .ex__note { margin-top: 20px; font-size: .85rem; }
+
+    /* pricing */
+    .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .big { font-family: var(--font-num); font-weight: 500; font-size: clamp(4rem, 10vw, 6.5rem); line-height: 1; color: var(--accent); }
+    .big small { font-family: var(--font-body); font-size: 1.1rem; color: var(--ink); margin-left: 8px; }
+    .price p { margin-top: 18px; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--line); }
+    dt, dd { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    dt { font-weight: 700; padding-right: 24px; }
+    dd { color: var(--muted); }
+    @media (max-width: 800px) { .price { grid-template-columns: minmax(0, 1fr); } }
+
+    /* example costs */
+    .costs { background: var(--soft); }
+    .costs ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; }
+    .costs b { display: block; font-family: var(--font-num); font-weight: 500; font-size: 2.2rem; line-height: 1.1; }
+    .costs li span { font-size: .9rem; color: var(--muted); }
+    .meter { height: 4px; background: var(--accent); margin-top: 12px; }
+    .costs .note { margin-top: 24px; font-size: .9rem; }
+
+    /* promises */
+    .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+    .promises p { color: var(--muted); }
+
+    /* contact */
+    .contact { background: var(--ink); color: var(--paper); border-top: 0; }
+    .contact .label, .contact p { color: #bdb6aa; }
+    .mail { display: inline-block; margin-top: 20px; font-family: var(--font-num); font-weight: 500; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--paper); text-underline-offset: 8px; overflow-wrap: anywhere; }
+
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px var(--gutter); background: var(--ink); color: #9c958a; font-size: .85rem; border-top: 1px solid #3b3936; }
+    .foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  </style>
+</head>
+<body id="top">
+  <header class="bar">
+    <a class="bar__title" href="#top">Atsuya · EN → JP</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#samples">Samples</a>
+      <a href="#pricing">Pricing</a>
+      <a class="bar__cta" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="label">Japanese localization for indie games</p>
+          <h1 id="hero-title">Bring your game to Japanese players</h1>
+          <p>I'm Atsuya, a Japanese localizer living in Japan. I translate indie games and software from English into natural Japanese, aiming for text that reads as if it had been written in Japanese from the start.</p>
+          <div class="actions">
+            <a class="btn btn--fill" href="#contact">Ask for a free sample</a>
+            <a class="btn" href="#pricing">See pricing</a>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 560 380" role="img" aria-label="A game dialogue window. The English line 'The lighthouse has been dark for three winters.' becomes the Japanese line '灯台の灯が消えて、もう三度目の冬になる。'">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a3a"/><stop offset="1" stop-color="#5e4a55"/></linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34343f"/><stop offset="1" stop-color="#1d1c22"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="560" height="380" fill="url(#sky)"/>
+            <circle cx="440" cy="74" r="26" fill="#f1e6d6" opacity=".9"/>
+            <g fill="#fff" opacity=".6"><circle cx="80" cy="50" r="1.6"/><circle cx="150" cy="96" r="1.2"/><circle cx="250" cy="40" r="1.5"/><circle cx="330" cy="116" r="1.1"/><circle cx="510" cy="150" r="1.3"/></g>
+            <path d="M0 200 Q120 180 240 198 T560 192 V380 H0Z" fill="url(#sea)"/>
+            <path d="M0 210 Q140 192 270 206 T560 202" stroke="#7d6a72" stroke-width="2" fill="none" opacity=".6"/>
+            <path d="M310 206 Q340 130 390 160 Q430 180 470 206Z" fill="#23222b"/>
+            <rect x="366" y="106" width="26" height="70" fill="#dcd6cf"/>
+            <rect x="366" y="106" width="9" height="70" fill="#aaa39b"/>
+            <rect x="362" y="94" width="34" height="14" fill="#3a3842"/>
+            <path d="M360 94 L379 76 L398 94Z" fill="#a8432f"/>
+            <rect x="370" y="124" width="18" height="10" fill="#a8432f"/><rect x="370" y="148" width="18" height="10" fill="#a8432f"/>
+            <rect x="24" y="226" width="512" height="134" fill="#f6f4ee" stroke="#23211e" stroke-width="2"/>
+            <rect x="40" y="212" width="110" height="28" fill="#23211e"/>
+            <text x="95" y="231" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="500" font-size="17" fill="#f6f4ee">Keeper</text>
+            <text x="48" y="266" font-family="'Zen Kaku Gothic New',sans-serif" font-size="15" fill="#6a655c">EN  The lighthouse has been dark for three winters.</text>
+            <line x1="48" y1="280" x2="512" y2="280" stroke="#d9d5ca" stroke-width="1.5"/>
+            <text x="48" y="314" font-family="'Shippori Mincho',serif" font-weight="500" font-size="21" fill="#23211e">JP  灯台の灯が消えて、</text>
+            <text x="84" y="342" font-family="'Shippori Mincho',serif" font-weight="500" font-size="21" fill="#23211e">もう三度目の冬になる。</text>
+            <path d="M506 334 l10 0 l-5 8z" fill="#a8432f"/>
+          </svg>
+          <figcaption>Illustration made for this page, not from a client project.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="label">01</p>
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><span>1</span><h3>Send one page</h3><p>Send me about 300 words from your game. I return a free Japanese sample within a week, so you can judge the quality first.</p></li>
+          <li><span>2</span><h3>AI draft on my own PC</h3><p>A first draft is made with an AI translator that runs locally on my own computer.</p></li>
+          <li><span>3</span><h3>Polished with Claude</h3><p>The draft is refined with Claude, an AI model by Anthropic, for tone, character voice and context.</p></li>
+          <li><span>4</span><h3>Every line checked by a native speaker</h3><p>I'm a native Japanese speaker. I listen to every line read aloud and fix anything that sounds off, aiming for text that reads as if it had been written in Japanese from the start.</p></li>
+          <li><span>5</span><h3>Delivery in about a week</h3><p>The finished Japanese text comes back about one week after I receive your files.</p></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section id="samples" aria-labelledby="samples-title">
+      <div class="wrap">
+        <p class="label">02</p>
+        <h2 id="samples-title">Why word for word is not enough</h2>
+        <p class="muted ex__intro">Translated word for word, English idioms often turn into nonsense or the wrong meaning, and everyday lines can miss what a Japanese player would really say. Here is what that looks like, and what the finished line becomes.</p>
+        <ol class="ex">
+          <li>
+            <p class="ex__who">Coach, before the final match</p>
+            <p class="ex__en">“Break a leg out there, kid.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">そこで足を折ってこい、坊主。</p>
+              <p class="ex__gloss">A Japanese player reads: Go out there and break your leg, kid. (It sounds like a threat.)</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">思いっきりやってこい。お前ならいける。</p>
+              <p class="ex__gloss">Reads as: Give it everything. You&#x27;ve got this.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Innkeeper, at the door</p>
+            <p class="ex__en">“It&#x27;s raining cats and dogs out there.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">外では猫と犬が降っている。</p>
+              <p class="ex__gloss">A Japanese player reads: Cats and dogs are falling from the sky outside.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">外はバケツをひっくり返したような雨だよ。</p>
+              <p class="ex__gloss">Reads as: It&#x27;s pouring like someone tipped over a bucket. (A common Japanese image for heavy rain.)</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Knight, after the boss falls</p>
+            <p class="ex__en">“Piece of cake.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">ケーキのひと切れだ。</p>
+              <p class="ex__gloss">A Japanese player reads: It&#x27;s a slice of cake.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">朝飯前だな。</p>
+              <p class="ex__gloss">Reads as: That was easier than breakfast. (A Japanese way to say something was easy.)</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Deckhand, whispering</p>
+            <p class="ex__en">“Don&#x27;t spill the beans to the captain.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">船長に豆をこぼすなよ。</p>
+              <p class="ex__gloss">A Japanese player reads: Don&#x27;t drop beans on the captain.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">船長には内緒だぞ。</p>
+              <p class="ex__gloss">Reads as: Keep it a secret from the captain.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Healer, in the morning</p>
+            <p class="ex__en">“I&#x27;m feeling a bit under the weather today.”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">今日は少し天気の下にいる気分だ。</p>
+              <p class="ex__gloss">A Japanese player reads: Today I feel like I&#x27;m under the sky a little.</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">今日はちょっと体調がよくなくて。</p>
+              <p class="ex__gloss">Reads as: I&#x27;m not feeling very well today.</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Rival, laughing</p>
+            <p class="ex__en">“You&#x27;re pulling my leg, right?”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">僕の足を引っ張ってるんだよね？</p>
+              <p class="ex__gloss">A Japanese player reads: You&#x27;re holding me back, right? (「足を引っ張る」 is a real Japanese phrase, but it means “to be a burden”, so the line now says the wrong thing.)</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">からかってるんだろ？</p>
+              <p class="ex__gloss">Reads as: You&#x27;re teasing me, right?</p>
+            </div>
+          </li>
+          <li>
+            <p class="ex__who">Party member, logging off</p>
+            <p class="ex__en">“See you next time!”</p>
+            <div class="ex__row ex__row--bad">
+              <span class="ex__tag">Word for word</span>
+              <p class="ex__jp" lang="ja">また次回会いましょう！</p>
+              <p class="ex__gloss">A Japanese player reads: Let&#x27;s meet again next time! (Correct, but stiff, and not what players actually say.)</p>
+            </div>
+            <div class="ex__row ex__row--good">
+              <span class="ex__tag">Finished</span>
+              <p class="ex__jp" lang="ja">お疲れさまでした！</p>
+              <p class="ex__gloss">Reads as: Thanks for the hard work today! English has no word for お疲れさま, but Japanese players say it to each other when they leave a game.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="ex__note muted">Made-up lines written for this page, not taken from any real game.</p>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap price">
+        <div>
+          <p class="label">03</p>
+          <h2 id="pricing-title">Simple pricing</h2>
+          <div class="big">$0.05<small>per English word</small></div>
+          <p>That is the rate for your first project. Later projects are $0.05 to $0.08 per word, depending on the kind of text, and agreed before work starts.</p>
+        </div>
+        <dl>
+          <dt>Free sample</dt><dd>One page, about 300 words, at no cost and no obligation.</dd>
+          <dt>Delivery</dt><dd>About one week after I receive the files.</dd>
+          <dt>Languages</dt><dd>English to Japanese.</dd>
+          <dt>Good fit</dt><dd>Story-driven games, visual novels, RPGs, and app or software text.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="costs" aria-labelledby="costs-title">
+      <div class="wrap">
+        <p class="label">04</p>
+        <h2 id="costs-title">What a project might cost at the first-project rate</h2>
+        <ol>
+          <li><b>$150</b><span>3,000 words · Short game or app</span><div class="meter" style="width:5%"></div></li>
+          <li><b>$500</b><span>10,000 words · Small game</span><div class="meter" style="width:17%"></div></li>
+          <li><b>$1,500</b><span>30,000 words · Mid-size story game</span><div class="meter" style="width:50%"></div></li>
+          <li><b>$3,000</b><span>60,000 words · Long visual novel</span><div class="meter" style="width:100%"></div></li>
+        </ol>
+        <p class="note muted">Simple arithmetic at $0.05 per word, for scale only.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="promises-title">
+      <div class="wrap">
+        <p class="label">05</p>
+        <h2 id="promises-title">What you can expect</h2>
+        <div class="promises">
+          <div><h3>Open about the method</h3><p>I use AI for the draft and the polish, and say so up front. What I add is a native speaker's check of every line, so nothing awkward reaches your players.</p></div>
+          <div><h3>About your text</h3><p>The first draft is made on my own PC. For the polish I use Claude by Anthropic. If any of your text must not go to an outside service, tell me before we start and we will agree how to handle it.</p></div>
+          <div><h3>Questions in English</h3><p>When a line is unclear or depends on context, I ask you in English rather than guess.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="label">06</p>
+        <h2 id="contact-title">Get your free sample</h2>
+        <p>Email me with your game's name and a page of text, or just ask a question.</p>
+        <a class="mail" href="mailto:quattro7272+game@gmail.com">quattro7272+game@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Atsuya · English to Japanese localization for games and software · Based in Japan</span>
+    <a href="../">Web design portfolio (Japanese)</a>
+  </footer>
+</body>
+</html>
