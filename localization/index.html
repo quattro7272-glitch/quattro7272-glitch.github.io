@@ -99,35 +99,22 @@
     .samples { background: var(--ink); color: var(--paper); }
     .samples h2 { color: #fff; }
     .samples .lead { color: #b9b3a8; max-width: 60ch; margin: -24px 0 clamp(32px, 5vw, 52px); }
-    .ex { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-    .tabs { display: grid; gap: 0; border-top: 1px solid #2c2b28; }
-    .tab { width: 100%; display: flex; gap: 14px; align-items: baseline; text-align: left; font: 500 16px/1.4 var(--sans); color: #b9b3a8; background: none; border: 0; border-bottom: 1px solid #2c2b28; padding: 14px 6px; min-height: 48px; cursor: pointer; }
-    .tab span { font-family: var(--dot); font-size: 13px; color: #6d685f; }
-    .tab:hover { color: #fff; }
-    .tab[aria-selected="true"] { color: #fff; background: #1c1b19; box-shadow: inset 4px 0 0 var(--red); padding-left: 16px; }
-    .tab[aria-selected="true"] span { color: var(--red); }
-    .panel { background: var(--paper); color: var(--ink); padding: clamp(24px, 3.5vw, 44px); }
-    .js .panel[hidden] { display: none; }
-    .panel + .panel { margin-top: 20px; }
-    .js .panel + .panel { margin-top: 0; }
+    .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px; }
+    .panel { background: var(--paper); color: var(--ink); padding: clamp(22px, 3vw, 36px); }
+    .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .panel .no { font-family: var(--jp); font-size: 30px; line-height: 1; color: var(--red); float: right; margin-left: 12px; }
     .panel .who { font-family: var(--dot); font-size: 14px; color: var(--grey); }
-    .panel .en { font-weight: 800; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 8px 0 28px; }
-    .lit, .fin { display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 20px; padding: 20px 0; border-top: 2px solid var(--ink); }
+    .panel .en { font-weight: 800; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -.03em; margin: 8px 0 22px; }
+    .lit, .fin { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 20px; padding: 20px 0; border-top: 2px solid var(--ink); }
     .tag { grid-row: span 2; font-family: var(--dot); font-size: 13px; padding-top: 6px; }
     .lit .tag { color: var(--grey); }
     .fin .tag { color: var(--red); }
-    .ja { font-family: var(--jp); font-size: clamp(22px, 2.8vw, 34px); line-height: 1.4; }
+    .ja { font-family: var(--jp); font-size: clamp(21px, 2.2vw, 27px); line-height: 1.4; }
     .lit .ja { color: #a8a399; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
     .fin .ja { color: var(--ink); }
     .gl { font-size: 15px; color: #5c5850; margin-top: 6px; }
     .note { margin-top: 24px; font-size: 14px; color: #8d887e; }
     @media (max-width: 860px) {
-      .ex { grid-template-columns: minmax(0, 1fr); }
-      .tabs { display: flex; overflow-x: auto; border: 0; gap: 8px; scrollbar-width: none; }
-      .tabs li { flex: none; }
-      .tab, .tab[aria-selected="true"] { border: 1px solid #3a3935; padding: 10px 14px; box-shadow: none; white-space: nowrap; }
-      .tab[aria-selected="true"] { border-color: var(--red); background: var(--red); }
-      .tab[aria-selected="true"] span { color: #fff; }
       .lit, .fin { grid-template-columns: minmax(0, 1fr); }
       .tag { grid-row: auto; padding: 0 0 4px; }
     }
@@ -229,11 +216,10 @@
       <div class="in">
         <p class="kicker">Samples</p>
         <h2 id="samples-title">Why word for word is not enough.</h2>
-        <p class="lead">Translated word for word, English idioms often turn into nonsense or the wrong meaning, and everyday lines can miss what a Japanese player would really say. Pick a line.</p>
+        <p class="lead">Translated word for word, English idioms often turn into nonsense or the wrong meaning, and everyday lines can miss what a Japanese player would really say. Seven examples:</p>
         <div class="ex">
-          <ul class="tabs" role="tablist" aria-label="Example lines"><li><button type="button" class="tab" id="tab-0" aria-controls="ex-0" aria-selected="true"><span>01</span>Break a leg out there, kid.</button></li><li><button type="button" class="tab" id="tab-1" aria-controls="ex-1" aria-selected="false"><span>02</span>It&#x27;s raining cats and dogs out there.</button></li><li><button type="button" class="tab" id="tab-2" aria-controls="ex-2" aria-selected="false"><span>03</span>Piece of cake.</button></li><li><button type="button" class="tab" id="tab-3" aria-controls="ex-3" aria-selected="false"><span>04</span>Don&#x27;t spill the beans to the captain.</button></li><li><button type="button" class="tab" id="tab-4" aria-controls="ex-4" aria-selected="false"><span>05</span>I&#x27;m feeling a bit under the weather today.</button></li><li><button type="button" class="tab" id="tab-5" aria-controls="ex-5" aria-selected="false"><span>06</span>You&#x27;re pulling my leg, right?</button></li><li><button type="button" class="tab" id="tab-6" aria-controls="ex-6" aria-selected="false"><span>07</span>See you next time!</button></li></ul>
-          <div>
-        <article class="panel" id="ex-0" aria-labelledby="tab-0">
+        <article class="panel" id="ex-0">
+          <span class="no" aria-hidden="true">1</span>
           <p class="who">Coach, before the final match</p>
           <p class="en">“Break a leg out there, kid.”</p>
           <div class="lit">
@@ -247,7 +233,8 @@
             <p class="gl">Reads as: Give it everything. You&#x27;ve got this.</p>
           </div>
         </article>
-        <article class="panel" id="ex-1" aria-labelledby="tab-1">
+        <article class="panel" id="ex-1">
+          <span class="no" aria-hidden="true">2</span>
           <p class="who">Innkeeper, at the door</p>
           <p class="en">“It&#x27;s raining cats and dogs out there.”</p>
           <div class="lit">
@@ -261,7 +248,8 @@
             <p class="gl">Reads as: It&#x27;s pouring like someone tipped over a bucket, a common Japanese image for heavy rain.</p>
           </div>
         </article>
-        <article class="panel" id="ex-2" aria-labelledby="tab-2">
+        <article class="panel" id="ex-2">
+          <span class="no" aria-hidden="true">3</span>
           <p class="who">Knight, after the boss falls</p>
           <p class="en">“Piece of cake.”</p>
           <div class="lit">
@@ -275,7 +263,8 @@
             <p class="gl">Reads as: That was easier than breakfast, a Japanese way to say something was easy.</p>
           </div>
         </article>
-        <article class="panel" id="ex-3" aria-labelledby="tab-3">
+        <article class="panel" id="ex-3">
+          <span class="no" aria-hidden="true">4</span>
           <p class="who">Deckhand, whispering</p>
           <p class="en">“Don&#x27;t spill the beans to the captain.”</p>
           <div class="lit">
@@ -289,7 +278,8 @@
             <p class="gl">Reads as: Keep it a secret from the captain.</p>
           </div>
         </article>
-        <article class="panel" id="ex-4" aria-labelledby="tab-4">
+        <article class="panel" id="ex-4">
+          <span class="no" aria-hidden="true">5</span>
           <p class="who">Healer, in the morning</p>
           <p class="en">“I&#x27;m feeling a bit under the weather today.”</p>
           <div class="lit">
@@ -303,7 +293,8 @@
             <p class="gl">Reads as: I&#x27;m not feeling very well today.</p>
           </div>
         </article>
-        <article class="panel" id="ex-5" aria-labelledby="tab-5">
+        <article class="panel" id="ex-5">
+          <span class="no" aria-hidden="true">6</span>
           <p class="who">Rival, laughing</p>
           <p class="en">“You&#x27;re pulling my leg, right?”</p>
           <div class="lit">
@@ -317,7 +308,8 @@
             <p class="gl">Reads as: You&#x27;re teasing me, right?</p>
           </div>
         </article>
-        <article class="panel" id="ex-6" aria-labelledby="tab-6">
+        <article class="panel" id="ex-6">
+          <span class="no" aria-hidden="true">7</span>
           <p class="who">Party member, logging off</p>
           <p class="en">“See you next time!”</p>
           <div class="lit">
@@ -331,7 +323,6 @@
             <p class="gl">Reads as: Thanks for the hard work today! English has no word for お疲れさま, but Japanese players say it to each other when they leave a game.</p>
           </div>
         </article>
-          </div>
         </div>
         <p class="note">Made-up lines written for this page, not taken from any real game.</p>
       </div>
@@ -414,28 +405,6 @@
     $('bx-next').addEventListener('click', () => { n = (n + 1) % lines.length; show(n); });
     show(0);
 
-    const tabs = [...document.querySelectorAll('.tab')];
-    const pick = t => {
-      tabs.forEach(x => {
-        const on = x === t;
-        x.setAttribute('aria-selected', on);
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.setAttribute('role', 'tab');
-      document.getElementById(t.getAttribute('aria-controls')).setAttribute('role', 'tabpanel');
-      t.addEventListener('click', () => pick(t));
-      t.addEventListener('keydown', e => {
-        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (!d) return;
-        e.preventDefault();
-        const nx = tabs[(i + d + tabs.length) % tabs.length];
-        pick(nx); nx.focus(); nx.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      });
-    });
-    pick(tabs[0]);
   }
   </script>
 </body>
