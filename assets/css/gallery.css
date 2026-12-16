@@ -121,25 +121,6 @@ a:focus-visible {
 .intro__name { font-family: var(--font-title); font-size: 1.1rem; }
 .intro__kind { font-size: 0.8rem; color: var(--muted); }
 
-/* 作品とは別の、英語の翻訳ページへの入り口 */
-.intro__other { margin-top: clamp(32px, 5vw, 56px); max-width: 640px; }
-.intro__other a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  min-height: 44px;
-  padding: 14px 4px;
-  border: 1px solid var(--line);
-  padding-inline: 16px;
-  text-decoration: none;
-  font-family: var(--font-num);
-  font-size: 1.2rem;
-  letter-spacing: 0.02em;
-}
-.intro__other a:hover { border-color: var(--ink); }
-.intro__other-kind { font-family: var(--font-ja); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); }
-
 /* ---------- 作品（1つが1つの場面） ---------- */
 
 .work {
