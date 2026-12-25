@@ -1,0 +1,36 @@
+:root {
+  --color-night: #0a0d13;
+  --color-night-soft: #121722;
+  --color-text: #e9e4d8;
+  --color-text-soft: #aeb0b2;
+  --color-lamp: #e5b063;
+  --color-indigo: #14275e;
+  --color-line: rgb(233 228 216 / 0.22);
+  --color-dawn: #dde2e5;
+  --color-dawn-ink: #1b222b;
+  --color-dawn-soft: #505b66;
+  --color-dawn-line: rgb(27 34 43 / 0.24);
+
+  --font-mincho: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 0.98rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  --text-display: clamp(4.25rem, min(2rem + 8vw, 15vh), 9rem);
+
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: clamp(3.5rem, 7vw, 7rem);
+  --space-xl: clamp(6rem, 13vw, 13rem);
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --rail: 6.5rem;
+  --header-height: 4.5rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --rail: 0rem;
+    --header-height: 3.75rem;
+  }
+}

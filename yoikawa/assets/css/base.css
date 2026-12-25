@@ -1,0 +1,30 @@
+html {
+  background: var(--color-night);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-text);
+  font-family: var(--font-mincho);
+  font-size: var(--text-base);
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 4px;
+}
+
+::selection { background: var(--color-indigo); color: #fff; }
