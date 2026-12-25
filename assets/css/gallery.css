@@ -58,10 +58,20 @@ a:focus-visible {
   font-family: var(--font-title);
   font-size: 0.95rem;
   letter-spacing: 0.2em;
+  white-space: nowrap;
   text-decoration: none;
 }
 
-.bar__index ol { display: flex; gap: 2px; }
+/* 狭い画面では、番号の列だけを横に送る */
+.bar__index {
+  min-width: 0;
+  margin-left: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bar__index::-webkit-scrollbar { display: none; }
+.bar__index ol { display: flex; gap: 2px; width: max-content; }
 
 .bar__index a {
   display: grid;
@@ -142,6 +152,7 @@ a:focus-visible {
 .work--waza     { --bg: #f4f2ea; --work-ink: #2f2c27; --work-muted: #66604f; --work-line: #d9d4c4; }
 .work--zenith   { --bg: #07060f; --work-ink: #f4f2ff; --work-muted: #a9a3c4; --work-line: #2a2340; }
 .work--kirine   { --bg: #ece6da; --work-ink: #2b2723; --work-muted: #6b645a; --work-line: #d3cbbb; }
+.work--yoikawa  { --bg: #0a0d13; --work-ink: #e9e4d8; --work-muted: #aeb0b2; --work-line: #2b303b; }
 
 .work__inner {
   max-width: 1240px;
@@ -232,21 +243,25 @@ a:focus-visible {
   .work--seoto .work__inner,
   .work--noctiluca .work__inner,
   .work--sumikawa .work__inner,
-  .work--zenith .work__inner {
+  .work--zenith .work__inner,
+  .work--yoikawa .work__inner {
     grid-template-columns: 2fr 7fr minmax(230px, 3fr);
   }
   .work--seoto .work__text,
   .work--noctiluca .work__text,
   .work--sumikawa .work__text,
-  .work--zenith .work__text { grid-column: 3; grid-row: 1; }
+  .work--zenith .work__text,
+  .work--yoikawa .work__text { grid-column: 3; grid-row: 1; }
   .work--seoto .work__pc,
   .work--noctiluca .work__pc,
   .work--sumikawa .work__pc,
-  .work--zenith .work__pc   { grid-column: 2; grid-row: 1; }
+  .work--zenith .work__pc,
+  .work--yoikawa .work__pc   { grid-column: 2; grid-row: 1; }
   .work--seoto .work__sp,
   .work--noctiluca .work__sp,
   .work--sumikawa .work__sp,
-  .work--zenith .work__sp   { grid-column: 1; grid-row: 1; }
+  .work--zenith .work__sp,
+  .work--yoikawa .work__sp   { grid-column: 1; grid-row: 1; }
 }
 
 /* ---------- 終わり ---------- */

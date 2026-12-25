@@ -6,10 +6,20 @@ const sections = indexLinks
   .map((link) => document.querySelector(link.hash))
   .filter(Boolean);
 
+const indexBox = document.querySelector('.bar__index');
+
+// 狭い画面で番号が横に隠れている時は、いまの番号を列のまん中へ送る
+function keepInView(link) {
+  const box = indexBox.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  indexBox.scrollLeft += item.left + item.width / 2 - (box.left + box.width / 2);
+}
+
 function markCurrent(id) {
   indexLinks.forEach((link) => {
     if (link.hash === `#${id}`) {
       link.setAttribute('aria-current', 'true');
+      keepInView(link);
     } else {
       link.removeAttribute('aria-current');
     }
